@@ -1,5 +1,11 @@
 # Netflix-gpt
 
+- Created a React application using Vite
+- Configured Tailwind CSS
+- Header
+- Login Form
+- SignUp Form
+
 # Features
 
 - Login/SignUp

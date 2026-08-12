@@ -1,7 +1,25 @@
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
+import Login from "./components/Login";
+import Browse from "./components/Browse";
+
+
 function App(){
+  const appRouter=createBrowserRouter([
+    {
+    path:"/",
+    element:<Login/>,
+  },
+  {
+    path:"/browse",
+    element:<Browse/>,
+  },
+  
+  
+  ]);
   return(
     <div>
-      <h1>Hello</h1>
+      <RouterProvider router={appRouter}/>
     </div>
   );
 
