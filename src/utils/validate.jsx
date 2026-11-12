@@ -1,0 +1,18 @@
+export const checkValidData=(email,password,fullName)=>{
+    const isEmailValid=/^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/.test(email);
+    const isPasswordValid=/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/.test(password);
+   
+
+    if(!isEmailValid) return "Email ID is not valid";
+    if(!isPasswordValid) return "Password is not valid";
+    
+    if (fullName !== null) {
+        const isFullNameValid =
+            /^[a-zA-ZÀ-ÿ]+(?:[ '-][a-zA-ZÀ-ÿ]+)*$/.test(fullName.trim());
+
+        if (!isFullNameValid) return "FullName is not Valid";
+    
+    }
+    return null;
+
+};
