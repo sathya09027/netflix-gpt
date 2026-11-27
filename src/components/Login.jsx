@@ -3,9 +3,10 @@ import Header from "./Header";
 import {checkValidData} from "../utils/validate";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword,updateProfile } from "firebase/auth";
 import{auth} from "../utils/firebase";
-import { useNavigate } from "react-router-dom";
+
 import { useDispatch } from "react-redux";
 import{addUser} from"../utils/userSlice";
+import{Profile} from"../utils/constants";
 
 
 
@@ -16,14 +17,14 @@ const Login=()=>{
    const password=useRef(null);
    const fullName=useRef(null);
    const[errorMessage,setErrorMessage]=useState(null);
-   const navigate=useNavigate();
+   
    const dispatch=useDispatch();
   
    const handleButtonClick=()=>{
-      console.log("signUp button Clicked");
+      
       
       const message=checkValidData(email.current.value,password.current.value,isSignInForm ? null : fullName.current.value);
-      console.log(message);
+      
       setErrorMessage(message);
       if(message) return;
       //sign up and sign in logic
@@ -32,12 +33,13 @@ const Login=()=>{
          createUserWithEmailAndPassword(auth,email.current.value,password.current.value)
          .then((userCredential)=>{
             const user=userCredential.user;
-            updateProfile(user,{displayName:fullName.current.value,photoURL:"https://media.istockphoto.com/id/485371557/nl/foto/twilight-at-spirit-island.jpg?s=612x612&w=0&k=20&c=dpN33HWWjlfFn1br9BTiabyZQ63hlMwL0NBxZYk7IKQ="
+            updateProfile(user,{displayName:fullName.current.value,photoURL:Profile
+               
          })
          .then(()=>{
            const{uid,email,displayName,photoURL}=auth.currentUser;
            dispatch(addUser({uid:uid,email:email,displayName:displayName,photoURL:photoURL}));
-            navigate("/browse")
+            
          })
          .catch((error)=>{ 
             setErrorMessage(error.message);
@@ -57,7 +59,8 @@ const Login=()=>{
          .then((userCredential)=>{
             const user=userCredential.user;
             console.log(user);
-            navigate("/browse")
+           
+            
          })
          .catch((error)=>{
             const errorCode=error.code;
